@@ -1,7 +1,6 @@
 {
   "name": "@notmike101/eslint-config-js",
   "version": "4.1.0",
-  "private": true,
   "author": "Mike Orozco <me@mikeorozco.dev>",
   "peerDependencies": {
     "@eslint/js": ">= 9.39.4",

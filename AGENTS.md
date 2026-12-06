@@ -2,7 +2,7 @@
 
 ## Purpose
 
-This is a private workspace of general-purpose flat ESLint configuration packages under `@notmike101`, not an application repo. The root and every config package must remain private and must never be published. Local tarballs and workspace dependencies are the supported consumption paths.
+This is a workspace of general-purpose flat ESLint configuration packages under `@notmike101`. The root workspace must remain private. The three active config packages support manual public releases to npm, local tarballs, and workspace dependencies.
 
 ## Workspace Shape
 
@@ -42,7 +42,7 @@ Keep rule behavior unchanged unless the task explicitly requests a change. Mirro
 - Do not hand-edit generated JS or TS entrypoints unless the user explicitly asks for a generated-file fix
 - Do not bump the root `package.json` version for ordinary package changes
 - Do not touch `pnpm-lock.yaml` unless dependencies actually changed
-- Keep the `@notmike101` namespace and `private: true` in all package manifests; do not add publishing or release automation
+- Keep the `@notmike101` namespace in all package manifests and `private: true` in the root manifest. Public npm releases are manual and use `npm publish --access public` for each package.
 
 Be careful with JS and TS config files:
 
@@ -97,4 +97,4 @@ Do not treat those caveats as a reason to skip the repo-wide compatibility workf
 - Regenerate JS and TS entrypoints after changing shared fragments
 - Prefer fixture and pack validation over self-linting generated config files
 - Report the validation commands actually run and their results; state explicitly when checks were not run
-- Leave ordinary config changes unversioned; there is no changeset or registry-release workflow
+- Leave ordinary config changes unversioned. For a manual npm release, use an unpublished version of each package being released.

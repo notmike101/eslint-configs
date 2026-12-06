@@ -1,7 +1,6 @@
 {
   "name": "@notmike101/eslint-config-jsdoc",
   "version": "1.0.1",
-  "private": true,
   "main": "index.js",
   "author": "Mike Orozco <me@mikeorozco.dev>",
   "type": "module",

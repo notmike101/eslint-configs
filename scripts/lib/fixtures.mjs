@@ -76,11 +76,16 @@ export const fixtureCases = [
     ],
     validFiles: [
       'src/valid.js',
+      'src/object-shapes.js',
     ],
     invalidFiles: [
       {
         file: 'src/missing-jsdoc.js',
         expectedRuleIds: ['jsdoc/require-jsdoc'],
+      },
+      {
+        file: 'src/generic-object.js',
+        expectedRuleIds: ['jsdoc/no-restricted-syntax'],
       },
     ],
   },

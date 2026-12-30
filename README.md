@@ -10,9 +10,11 @@ General-purpose ESLint flat configurations for JavaScript, TypeScript, and JSDoc
 | `@notmike101/eslint-config-ts` | TypeScript rules with project-service parsing |
 | `@notmike101/eslint-config-jsdoc` | JSDoc rules; also exports `/required` and `/syntax` |
 
-The workspace currently validates with ESLint 10.12.0. Workspace maintenance requires Node.js `>= 22` and pnpm `>= 10`; also satisfy the installed dependencies' Node.js engine requirements. No pnpm version is pinned in `package.json`. Check each package's `engines` and `peerDependencies` for consumer requirements.
+The workspace and packed-consumer checks use ESLint 9.39.5. Workspace maintenance requires Node.js `>= 22` and pnpm `>= 10`. CI uses Node.js 24. Check each package's `engines` and `peerDependencies` for consumer requirements.
 
-Known compatibility caveat: `eslint-plugin-import@2.32.0` declares support only through ESLint 9. The workspace and packed-consumer checks pass with ESLint 10.12.0, but pnpm reports that upstream peer mismatch; passing fixtures do not establish support for every import-rule path.
+`eslint-plugin-import@2.32.0` supports ESLint through 9, so use ESLint 9 and `@eslint/js` 9 with the JS and TS presets. ESLint 9 is out of upstream support. The standalone JSDoc preset's plugin also declares ESLint 10 support. Check the upstream ranges before upgrading the shared set. [Import plugin peer range](https://unpkg.com/eslint-plugin-import@2.32.0/package.json) · [ESLint version support](https://eslint.org/version-support/)
+
+The JS and TS presets enable `unicorn/better-regex`. Unicorn 65 removed its implementation, and Unicorn 66 requires ESLint 10.4 or newer, so the tested set stays on Unicorn 64. It also stays on Stylistic 5 to retain the presets' Node 20.10 compatibility. Stylistic 6 requires Node `^20.19.0 || ^22.13.0 || >=24`. The TS set uses TypeScript 6.0 because typescript-eslint 8.79.0 requires TypeScript `<6.1.0`. [Unicorn rule removal](https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v65.0.1/docs/deleted-and-deprecated-rules.md#better-regex) · [Stylistic 6 manifest](https://unpkg.com/@stylistic/eslint-plugin@6.1.2/package.json) · [typescript-eslint manifest](https://unpkg.com/typescript-eslint@8.79.0/package.json)
 
 ## Install Individual Packages with npm
 
@@ -22,13 +24,13 @@ Run the command for the config you need. These commands use the same peer versio
 
 ```sh
 # JavaScript
-npm install --save-dev @notmike101/eslint-config-js eslint@9.39.5 @eslint/js@9.39.4 @stylistic/eslint-plugin@5.10.0 eslint-plugin-import@2.32.0 eslint-plugin-sort-class-members@1.22.1 eslint-plugin-unicorn@64.0.0 globals@17.5.0
+npm install --save-dev @notmike101/eslint-config-js eslint@9.39.5 @eslint/js@9.39.5 @stylistic/eslint-plugin@5.10.0 eslint-plugin-import@2.32.0 eslint-plugin-sort-class-members@1.22.1 eslint-plugin-unicorn@64.0.0 globals@17.15.1
 
 # TypeScript
-npm install --save-dev @notmike101/eslint-config-ts eslint@9.39.5 @eslint/js@9.39.4 @stylistic/eslint-plugin@5.10.0 eslint-plugin-import@2.32.0 eslint-plugin-sort-class-members@1.22.1 eslint-plugin-unicorn@64.0.0 globals@17.5.0 typescript-eslint@8.58.2 typescript@5.8.2
+npm install --save-dev @notmike101/eslint-config-ts eslint@9.39.5 @eslint/js@9.39.5 @stylistic/eslint-plugin@5.10.0 eslint-plugin-import@2.32.0 eslint-plugin-sort-class-members@1.22.1 eslint-plugin-unicorn@64.0.0 globals@17.15.1 typescript-eslint@8.79.0 typescript@6.0.3
 
 # JSDoc
-npm install --save-dev @notmike101/eslint-config-jsdoc eslint@9.39.5 eslint-plugin-jsdoc@62.9.0
+npm install --save-dev @notmike101/eslint-config-jsdoc eslint@9.39.5 eslint-plugin-jsdoc@65.11.0
 ```
 
 ### Download from GitHub
@@ -56,18 +58,16 @@ Run only the command for the configuration you need, using the actual downloaded
 
 ```sh
 # JavaScript
-npm install --save-dev ./vendor/eslint-configs/notmike101-eslint-config-js-4.1.0.tgz eslint@9.39.5 @eslint/js@9.39.4 @stylistic/eslint-plugin@5.10.0 eslint-plugin-import@2.32.0 eslint-plugin-sort-class-members@1.22.1 eslint-plugin-unicorn@64.0.0 globals@17.5.0
+npm install --save-dev ./vendor/eslint-configs/notmike101-eslint-config-js-4.1.0.tgz eslint@9.39.5 @eslint/js@9.39.5 @stylistic/eslint-plugin@5.10.0 eslint-plugin-import@2.32.0 eslint-plugin-sort-class-members@1.22.1 eslint-plugin-unicorn@64.0.0 globals@17.15.1
 
 # TypeScript
-npm install --save-dev ./vendor/eslint-configs/notmike101-eslint-config-ts-4.0.9.tgz eslint@9.39.5 @eslint/js@9.39.4 @stylistic/eslint-plugin@5.10.0 eslint-plugin-import@2.32.0 eslint-plugin-sort-class-members@1.22.1 eslint-plugin-unicorn@64.0.0 globals@17.5.0 typescript-eslint@8.58.2 typescript@5.8.2
+npm install --save-dev ./vendor/eslint-configs/notmike101-eslint-config-ts-4.0.9.tgz eslint@9.39.5 @eslint/js@9.39.5 @stylistic/eslint-plugin@5.10.0 eslint-plugin-import@2.32.0 eslint-plugin-sort-class-members@1.22.1 eslint-plugin-unicorn@64.0.0 globals@17.15.1 typescript-eslint@8.79.0 typescript@6.0.3
 
 # JSDoc
-npm install --save-dev ./vendor/eslint-configs/notmike101-eslint-config-jsdoc-1.0.1.tgz eslint@9.39.5 eslint-plugin-jsdoc@62.9.0
+npm install --save-dev ./vendor/eslint-configs/notmike101-eslint-config-jsdoc-1.0.1.tgz eslint@9.39.5 eslint-plugin-jsdoc@65.11.0
 ```
 
-These peer-version combinations were checked with npm and Node.js 24 against the consumer fixtures. npm fetches only third-party peers from its registry; the configuration package comes from the downloaded archive. TypeScript also needs a project `tsconfig.json`. Imports keep their normal names, such as `@notmike101/eslint-config-js`; JSDoc also retains `/required` and `/syntax`.
-
-The npm examples use ESLint 9 to satisfy `eslint-plugin-import`'s declared peer range and pin Unicorn to avoid newer versions requiring ESLint 10. npm warns that ESLint 9.39.5 is unsupported upstream. The existing workspace still uses ESLint 10.12.0 with the peer mismatch noted above. These examples verify installation and fixture behavior, not upstream support; updating that compatibility contract is a separate rule/dependency change. Do not use `--force` or `--legacy-peer-deps` to hide conflicts.
+These examples use the peer versions checked by the packed-consumer workflow on Node.js 24. npm fetches third-party peers from its registry, and the configuration package comes from the downloaded archive. TypeScript also needs a project `tsconfig.json`. Imports keep their normal package names, and JSDoc also exports `/required` and `/syntax`.
 
 `npm install github:notmike101/eslint-configs` installs the monorepo root, not one of its configuration packages. GitHub Actions download URLs require authentication and return artifact ZIPs, so they are not direct npm tarball URLs.
 
@@ -85,7 +85,7 @@ pnpm --dir packages/eslint-config-js pack --pack-destination ../../tarballs
 For example, if your consumer project is a sibling of `eslint-configs`, install the generated JavaScript archive and its peers from the consumer directory:
 
 ```sh
-pnpm add -D ../eslint-configs/tarballs/notmike101-eslint-config-js-4.1.0.tgz "eslint@^10.12.0" "@eslint/js@^9.39.4" "globals@^17.5.0" "@stylistic/eslint-plugin@^5.10.0" "eslint-plugin-import@^2.32.0" "eslint-plugin-sort-class-members@^1.22.1" "eslint-plugin-unicorn@^64.0.0"
+pnpm add -D ../eslint-configs/tarballs/notmike101-eslint-config-js-4.1.0.tgz eslint@9.39.5 @eslint/js@9.39.5 globals@17.15.1 @stylistic/eslint-plugin@5.10.0 eslint-plugin-import@2.32.0 eslint-plugin-sort-class-members@1.22.1 eslint-plugin-unicorn@64.0.0
 ```
 
 Use the actual archive path printed by `pnpm pack` if the location or package version differs. Repeat the pack step for any other config you need, and install its declared peers. TypeScript consumers also need `typescript` and a project `tsconfig.json` for project-service parsing. Repack and reinstall the archive after changing a config.
@@ -121,6 +121,21 @@ pnpm exec eslint .
 ```
 
 The examples under `fixtures/` show consumer configurations and representative source files for all three packages.
+
+### JSDoc object types
+
+To combine the JavaScript and JSDoc presets, install both packages and their peers, then export both arrays from `eslint.config.mjs`.
+
+```js
+import js from '@notmike101/eslint-config-js';
+import jsdoc from '@notmike101/eslint-config-jsdoc';
+
+export default [...js, ...jsdoc];
+```
+
+The default JSDoc preset and `/syntax` warn once per comment block containing a bare `object` or `Object` type. This includes nested types such as `Array<object>` and `Object|string`. `--fix` leaves those types for you to replace with an accurate annotation. `--max-warnings 0` makes the warning fail lint in CI.
+
+For example, replace `@param {object} user` with `@param {{name: string}} user` or a named typedef such as `@param {User} user`. Dictionaries such as `Object<string, User>` and `Object.<string, User>` are accepted. [JSDoc syntax rule](https://github.com/gajus/eslint-plugin-jsdoc/blob/main/docs/rules/no-restricted-syntax.md)
 
 ## Authoring
 

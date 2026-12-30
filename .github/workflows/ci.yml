@@ -28,7 +28,7 @@ jobs:
           node-version: '24'
           cache: pnpm
       - name: Install frozen dependencies
-        run: pnpm install --frozen-lockfile
+        run: pnpm install --frozen-lockfile --strict-peer-dependencies
       - name: Validate generated configs and consumers
         run: pnpm run ci
       - name: Pack individual configurations

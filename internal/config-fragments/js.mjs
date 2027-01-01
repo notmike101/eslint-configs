@@ -22,32 +22,32 @@ export const jsNodeModuleFiles = [
 export const jsImportStaticAnalysisRuleEntries = [
   {
     name: 'import/no-unresolved',
-    url: 'https://github.com/import-js/eslint-plugin-import/blob/main/docs/rules/no-unresolved.md',
+    url: 'https://github.com/un-ts/eslint-plugin-import-x/blob/master/docs/rules/no-unresolved.md',
     value: 'error',
   },
   {
     name: 'import/named',
-    url: 'https://github.com/import-js/eslint-plugin-import/blob/main/docs/rules/named.md',
+    url: 'https://github.com/un-ts/eslint-plugin-import-x/blob/master/docs/rules/named.md',
     value: 'error',
   },
   {
     name: 'import/default',
-    url: 'https://github.com/import-js/eslint-plugin-import/blob/main/docs/rules/default.md',
+    url: 'https://github.com/un-ts/eslint-plugin-import-x/blob/master/docs/rules/default.md',
     value: 'error',
   },
   {
     name: 'import/namespace',
-    url: 'https://github.com/import-js/eslint-plugin-import/blob/main/docs/rules/namespace.md',
+    url: 'https://github.com/un-ts/eslint-plugin-import-x/blob/master/docs/rules/namespace.md',
     value: 'error',
   },
   {
     name: 'import/export',
-    url: 'https://github.com/import-js/eslint-plugin-import/blob/main/docs/rules/export.md',
+    url: 'https://github.com/un-ts/eslint-plugin-import-x/blob/master/docs/rules/export.md',
     value: 'error',
   },
   {
     name: 'import/no-duplicates',
-    url: 'https://github.com/import-js/eslint-plugin-import/blob/main/docs/rules/no-duplicates.md',
+    url: 'https://github.com/un-ts/eslint-plugin-import-x/blob/master/docs/rules/no-duplicates.md',
     value: 'warn',
   },
 ];

@@ -1,6 +1,6 @@
 {
   "name": "@notmike101/eslint-config-jsdoc",
-  "version": "1.0.1",
+  "version": "2.0.0",
   "main": "index.js",
   "author": "Mike Orozco <me@mikeorozco.dev>",
   "type": "module",
@@ -15,8 +15,8 @@
     "syntax.js"
   ],
   "peerDependencies": {
-    "eslint": ">= 9.39.4",
-    "eslint-plugin-jsdoc": ">= 62.9.0"
+    "eslint": "^10.17.0",
+    "eslint-plugin-jsdoc": "^65.12.1"
   },
   "engines": {
     "node": "^20.19.0 || ^22.13.0 || >=24.0.0"

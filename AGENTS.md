@@ -7,8 +7,8 @@ This is a workspace of general-purpose flat ESLint configuration packages under 
 ## Workspace Shape
 
 - Package manager: `pnpm`
-- Required runtime: Node `>= 22`
-- Expected pnpm version: `>= 10`
+- Required workspace runtime: Node `^22.13.0 || >=24`
+- Expected pnpm version: `10.28.2` (matches CI)
 - Private config packages live under `packages/`
 - Shared JS and TS authoring source lives under `internal/config-fragments/`
 - Repository tooling lives under `scripts/`

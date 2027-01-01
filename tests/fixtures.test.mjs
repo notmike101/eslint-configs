@@ -93,3 +93,60 @@ test('combined JS and JSDoc fixes converge on the valid fixture', async () => {
   assert.equal(stable.output, undefined);
   assert.deepEqual(stable.messages, []);
 });
+
+test('the consumer fixtures use ESLint 10', () => {
+  assert.match(ESLint.version, /^10\./u);
+});
+
+for (const id of ['js', 'ts']) {
+  test(`${id} regex autofix shortens the old optimization example and converges`, async () => {
+    const config = fixtureCases.find((item) => item.id === id);
+    const fixer = fixtureLinter(config, config.configFile, true);
+    const [result] = await fixer.lintFiles([`src/regex-invalid.${id}`]);
+    assert.equal(result.output, 'export const digits = /\\d+/;\n');
+    assert.deepEqual(result.messages, []);
+    const [again] = await fixer.lintText(result.output, { filePath: `src/regex-invalid.${id}` });
+    assert.equal(again.output, undefined);
+    assert.deepEqual(again.messages, []);
+  });
+}
+
+test('regex optimizations report but do not rewrite an observable pattern source', async () => {
+  const config = fixtureCases.find((item) => item.id === 'js');
+  const fixer = fixtureLinter(config, config.configFile, true);
+
+  for (const source of [
+    'export const source = /[0-9]/.source;\n',
+    'export const source = /[0-9]/.toString();\n',
+    "export const source = /[0-9]/['source'];\n",
+    "export const source = new RegExp('[0-9]').source;\n",
+  ]) {
+    const [result] = await fixer.lintText(source, { filePath: 'src/app.js' });
+    assert.equal(result.output ?? source, source.replace("['source']", '.source'));
+    assert.ok(result.messages.some(({ ruleId, fix }) => ruleId === 'regexp/prefer-d' && fix === undefined));
+  }
+});
+
+test('named typedefs with typed property declarations are shapes, not bare object types', async () => {
+  const linter = fixtureLinter(jsdocCase, combinedConfig);
+
+  const cases = [
+    ['object', '@property {string} name - Name.', false],
+    ['Object', '@property {string} name - Name.', false],
+    ['object', '', true],
+    ['Object', '', true],
+    ['object', '@property name - Name.', true],
+    ['object', '@property {string}', true],
+    ['object', '@prop {string} name - Name.', false],
+    ['object', '@property {object} value - Value.', true],
+    ['object', '@property {Array<object>} values - Values.', true],
+    ['Array<object>', '@property {string} name - Name.', true],
+  ];
+
+  for (const [type, property, restricted] of cases) {
+    const comment = ['/**', ' * A named shape.', ' *', ` * @typedef {${type}} NamedShape`, ...(property ? [` * ${property}`] : []), ' */', ''].join('\n');
+    const linted = await linter.lintText(comment, { filePath: 'src/object-shapes.js' });
+    const warnings = collectMessages(linted).filter(({ ruleId }) => ruleId === 'jsdoc/no-restricted-syntax');
+    assert.equal(warnings.length > 0, restricted, comment);
+  }
+});

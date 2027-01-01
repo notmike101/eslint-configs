@@ -188,14 +188,6 @@ export const sharedStylisticRuleEntries = [
     value: ['warn', 'always'],
   },
   {
-    name: '@stylistic/object-curly-newline',
-    url: 'https://eslint.style/rules/default/object-curly-newline',
-    value: ['warn', {
-      multiline: true,
-      consistent: true,
-    }],
-  },
-  {
     name: '@stylistic/padding-line-between-statements',
     url: 'https://eslint.style/rules/default/padding-line-between-statements',
     value: ['warn', ...sharedPaddingLineOptions],
@@ -234,18 +226,13 @@ export const sharedSortClassMembersRuleEntries = [
 export const sharedUnicornRuleEntries = [
   {
     name: 'unicorn/numeric-separators-style',
-    url: 'https://github.com/sindresorhus/eslint-plugin-unicorn/blob/main/docs/rules/better-regex.md',
+    url: 'https://github.com/sindresorhus/eslint-plugin-unicorn/blob/main/docs/rules/numeric-separators-style.md',
     value: ['warn', {
       number: {
         minimumDigits: 4,
         groupLength: 3,
       },
     }],
-  },
-  {
-    name: 'unicorn/better-regex',
-    url: 'https://github.com/sindresorhus/eslint-plugin-unicorn/blob/main/docs/rules/better-regex.md',
-    value: 'warn',
   },
   {
     name: 'unicorn/consistent-destructuring',
@@ -283,13 +270,13 @@ export const sharedUnicornRuleEntries = [
     value: 'error',
   },
   {
-    name: 'unicorn/no-array-for-each',
-    url: 'https://github.com/sindresorhus/eslint-plugin-unicorn/blob/main/docs/rules/no-array-for-each.md',
+    name: 'unicorn/no-for-each',
+    url: 'https://github.com/sindresorhus/eslint-plugin-unicorn/blob/main/docs/rules/no-for-each.md',
     value: 'error',
   },
   {
-    name: 'unicorn/no-array-push-push',
-    url: 'https://github.com/sindresorhus/eslint-plugin-unicorn/blob/main/docs/rules/no-array-push-push.md',
+    name: 'unicorn/prefer-single-call',
+    url: 'https://github.com/sindresorhus/eslint-plugin-unicorn/blob/main/docs/rules/prefer-single-call.md',
     value: 'error',
   },
   {
@@ -358,8 +345,8 @@ export const sharedUnicornRuleEntries = [
     value: 'warn',
   },
   {
-    name: 'unicorn/prefer-dom-node-dataset',
-    url: 'https://github.com/sindresorhus/eslint-plugin-unicorn/blob/main/docs/rules/prefer-dom-node-dataset.md',
+    name: 'unicorn/dom-node-dataset',
+    url: 'https://github.com/sindresorhus/eslint-plugin-unicorn/blob/main/docs/rules/dom-node-dataset.md',
     value: 'warn',
   },
   {
@@ -462,7 +449,7 @@ export const sharedUnicornRuleEntries = [
 export const sharedImportRuleEntries = [
   {
     name: 'import/order',
-    url: 'https://github.com/import-js/eslint-plugin-import/blob/main/docs/rules/order.md',
+    url: 'https://github.com/un-ts/eslint-plugin-import-x/blob/master/docs/rules/order.md',
     value: ['error', {
       groups: [
         'builtin',
@@ -480,27 +467,110 @@ export const sharedImportRuleEntries = [
   },
   {
     name: 'import/no-mutable-exports',
-    url: 'https://github.com/import-js/eslint-plugin-import/blob/HEAD/docs/rules/no-mutable-exports.md',
+    url: 'https://github.com/un-ts/eslint-plugin-import-x/blob/master/docs/rules/no-mutable-exports.md',
     value: 'error',
   },
   {
     name: 'import/exports-last',
-    url: 'https://github.com/import-js/eslint-plugin-import/blob/HEAD/docs/rules/exports-last.md',
+    url: 'https://github.com/un-ts/eslint-plugin-import-x/blob/master/docs/rules/exports-last.md',
     value: 'error',
   },
   {
     name: 'import/first',
-    url: 'https://github.com/import-js/eslint-plugin-import/blob/HEAD/docs/rules/first.md',
+    url: 'https://github.com/un-ts/eslint-plugin-import-x/blob/master/docs/rules/first.md',
     value: 'error',
   },
   {
     name: 'import/newline-after-import',
-    url: 'https://github.com/import-js/eslint-plugin-import/blob/HEAD/docs/rules/newline-after-import.md',
+    url: 'https://github.com/un-ts/eslint-plugin-import-x/blob/master/docs/rules/newline-after-import.md',
     value: 'warn',
   },
   {
     name: 'import/no-namespace',
-    url: 'https://github.com/import-js/eslint-plugin-import/blob/HEAD/docs/rules/no-namespace.md',
+    url: 'https://github.com/un-ts/eslint-plugin-import-x/blob/master/docs/rules/no-namespace.md',
+    value: 'warn',
+  },
+];
+
+export const sharedRegexpRuleEntries = [
+  {
+    name: 'regexp/prefer-d',
+    url: 'https://ota-meshi.github.io/eslint-plugin-regexp/rules/prefer-d.html',
+    value: 'warn',
+  },
+  {
+    name: 'regexp/prefer-w',
+    url: 'https://ota-meshi.github.io/eslint-plugin-regexp/rules/prefer-w.html',
+    value: 'warn',
+  },
+  {
+    name: 'regexp/prefer-plus-quantifier',
+    url: 'https://ota-meshi.github.io/eslint-plugin-regexp/rules/prefer-plus-quantifier.html',
+    value: 'warn',
+  },
+  {
+    name: 'regexp/prefer-question-quantifier',
+    url: 'https://ota-meshi.github.io/eslint-plugin-regexp/rules/prefer-question-quantifier.html',
+    value: 'warn',
+  },
+  {
+    name: 'regexp/prefer-character-class',
+    url: 'https://ota-meshi.github.io/eslint-plugin-regexp/rules/prefer-character-class.html',
+    value: 'warn',
+  },
+  {
+    name: 'regexp/no-useless-character-class',
+    url: 'https://ota-meshi.github.io/eslint-plugin-regexp/rules/no-useless-character-class.html',
+    value: 'warn',
+  },
+  {
+    name: 'regexp/no-useless-range',
+    url: 'https://ota-meshi.github.io/eslint-plugin-regexp/rules/no-useless-range.html',
+    value: 'warn',
+  },
+  {
+    name: 'regexp/no-useless-quantifier',
+    url: 'https://ota-meshi.github.io/eslint-plugin-regexp/rules/no-useless-quantifier.html',
+    value: 'warn',
+  },
+  {
+    name: 'regexp/optimal-quantifier-concatenation',
+    url: 'https://ota-meshi.github.io/eslint-plugin-regexp/rules/optimal-quantifier-concatenation.html',
+    value: 'warn',
+  },
+  {
+    name: 'regexp/prefer-star-quantifier',
+    url: 'https://ota-meshi.github.io/eslint-plugin-regexp/rules/prefer-star-quantifier.html',
+    value: 'warn',
+  },
+  {
+    name: 'regexp/no-dupe-characters-character-class',
+    url: 'https://ota-meshi.github.io/eslint-plugin-regexp/rules/no-dupe-characters-character-class.html',
+    value: 'warn',
+  },
+  {
+    name: 'regexp/no-dupe-disjunctions',
+    url: 'https://ota-meshi.github.io/eslint-plugin-regexp/rules/no-dupe-disjunctions.html',
+    value: 'warn',
+  },
+  {
+    name: 'regexp/no-useless-non-capturing-group',
+    url: 'https://ota-meshi.github.io/eslint-plugin-regexp/rules/no-useless-non-capturing-group.html',
+    value: 'warn',
+  },
+  {
+    name: 'regexp/no-useless-two-nums-quantifier',
+    url: 'https://ota-meshi.github.io/eslint-plugin-regexp/rules/no-useless-two-nums-quantifier.html',
+    value: 'warn',
+  },
+  {
+    name: 'regexp/sort-character-class-elements',
+    url: 'https://ota-meshi.github.io/eslint-plugin-regexp/rules/sort-character-class-elements.html',
+    value: 'warn',
+  },
+  {
+    name: 'regexp/no-trivially-nested-quantifier',
+    url: 'https://ota-meshi.github.io/eslint-plugin-regexp/rules/no-trivially-nested-quantifier.html',
     value: 'warn',
   },
 ];

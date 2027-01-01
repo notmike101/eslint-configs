@@ -40,7 +40,9 @@ const jsdocSyntaxRules = {
     contexts: [{
       context: 'any',
       comment: 'JsdocBlock:has(JsdocTypeName[value=/^(object|Object)$/]' +
-        ':not(JsdocTypeGeneric > .left, JsdocTypeNamePath > .left, JsdocTypeTypeof > .element))',
+        ':not(JsdocTypeGeneric > .left, JsdocTypeNamePath > .left, JsdocTypeTypeof > .element,' +
+        'JsdocBlock:has(JsdocTag[tag=/^(property|prop)$/][rawType!=""][name!=""]) > ' +
+        'JsdocTag[tag=typedef][name!=""] > JsdocTypeName))',
       message: 'Use an explicit object shape, named typedef, or typed dictionary instead of a bare object type.',
     }],
   }],

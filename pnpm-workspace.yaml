@@ -1,6 +1,2 @@
 packages:
   - 'packages/*'
-
-overrides:
-  # Unicorn 65 removed better-regex, which the JS and TS presets enable.
-  eslint-plugin-unicorn: 64.0.0

@@ -28,7 +28,6 @@ for (const name of [
     'no-dupe-disjunctions',
     'no-useless-non-capturing-group',
     'no-useless-two-nums-quantifier',
-    'sort-character-class-elements',
     'no-trivially-nested-quantifier'
   ]) {
   const rule = regexp.rules[name];
@@ -506,8 +505,6 @@ export default ts.config(
       'regexp/no-useless-non-capturing-group': 'warn',
       // https://ota-meshi.github.io/eslint-plugin-regexp/rules/no-useless-two-nums-quantifier.html
       'regexp/no-useless-two-nums-quantifier': 'warn',
-      // https://ota-meshi.github.io/eslint-plugin-regexp/rules/sort-character-class-elements.html
-      'regexp/sort-character-class-elements': 'warn',
       // https://ota-meshi.github.io/eslint-plugin-regexp/rules/no-trivially-nested-quantifier.html
       'regexp/no-trivially-nested-quantifier': 'warn',
 

@@ -564,11 +564,6 @@ export const sharedRegexpRuleEntries = [
     value: 'warn',
   },
   {
-    name: 'regexp/sort-character-class-elements',
-    url: 'https://ota-meshi.github.io/eslint-plugin-regexp/rules/sort-character-class-elements.html',
-    value: 'warn',
-  },
-  {
     name: 'regexp/no-trivially-nested-quantifier',
     url: 'https://ota-meshi.github.io/eslint-plugin-regexp/rules/no-trivially-nested-quantifier.html',
     value: 'warn',

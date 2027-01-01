@@ -138,7 +138,7 @@ import jsdoc from '@notmike101/eslint-config-jsdoc';
 export default [...js, ...jsdoc];
 ```
 
-The default JSDoc preset and `/syntax` warn once per comment block containing an undeclared bare `object` or `Object` type. A named `@typedef {object} Name` with explicitly typed `@property` declarations is already a declared shape and is accepted. This includes nested types such as `Array<object>` and `Object|string`. `--fix` leaves those types for you to replace with an accurate annotation. `--max-warnings 0` makes the warning fail lint in CI.
+The default JSDoc preset and `/syntax` warn once per comment block containing an undeclared bare `object` or `Object` type. A named `@typedef {object} Name` with explicitly typed `@property` declarations is already a declared shape and is accepted. Warnings still cover nested types such as `Array<object>` and `Object|string`. `--fix` leaves those types for you to replace with an accurate annotation. `--max-warnings 0` makes the warning fail lint in CI.
 
 For example, replace `@param {object} user` with `@param {{name: string}} user` or a named typedef such as `@param {User} user`. Dictionaries such as `Object<string, User>` and `Object.<string, User>` are accepted. [JSDoc syntax rule](https://github.com/gajus/eslint-plugin-jsdoc/blob/main/docs/rules/no-restricted-syntax.md)
 

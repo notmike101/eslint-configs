@@ -35,6 +35,17 @@ const requireJsdocRule = ['warn', {
 
 const jsdocSyntaxRules = {
   ...Object.fromEntries(coverageRules.map((ruleName) => [ruleName, 'off'])),
+  // https://github.com/gajus/eslint-plugin-jsdoc/blob/main/docs/rules/no-restricted-syntax.md
+  'jsdoc/no-restricted-syntax': ['warn', {
+    contexts: [{
+      context: 'any',
+      comment: 'JsdocBlock:has(JsdocTypeName[value=/^(object|Object)$/]' +
+        ':not(JsdocTypeGeneric > .left, JsdocTypeNamePath > .left, JsdocTypeTypeof > .element,' +
+        'JsdocBlock:has(JsdocTag[tag=/^(property|prop)$/][rawType!=""][name!=""]) > ' +
+        'JsdocTag[tag=typedef][name!=""] > JsdocTypeName))',
+      message: 'Use an explicit object shape, named typedef, or typed dictionary instead of a bare object type.',
+    }],
+  }],
   'jsdoc/no-defaults': 'off',
   'jsdoc/tag-lines': ['warn', 'any', {
     startLines: 1,
@@ -53,6 +64,12 @@ export const jsdocSyntax = [
   {
     plugins: {
       jsdoc: eslintPluginJSDoc,
+    },
+    settings: {
+      jsdoc: {
+        // Keep check-types from overriding the bare-type warning or discouraging typed dictionaries.
+        preferredTypes: { object: 'object', Object: 'Object' },
+      },
     },
     rules: jsdocSyntaxRules,
   },

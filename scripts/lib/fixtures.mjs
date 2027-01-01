@@ -15,16 +15,34 @@ export const fixtureCases = [
     peerPackages: [
       '@eslint/js',
       '@stylistic/eslint-plugin',
-      'eslint-plugin-import',
+      'eslint-plugin-import-x',
+      'eslint-plugin-regexp',
       'eslint-plugin-sort-class-members',
       'eslint-plugin-unicorn',
       'globals',
     ],
     validFiles: [
       'src/app.js',
+      'src/imports-valid.js',
       'scripts/build.config.mjs',
     ],
     invalidFiles: [
+      {
+        file: 'src/imports-invalid.js',
+        expectedRuleIds: ['import/no-unresolved', 'import/named'],
+      },
+      {
+        file: 'src/regex-invalid.js',
+        expectedRuleIds: ['regexp/prefer-d', 'regexp/prefer-plus-quantifier'],
+      },
+      {
+        file: 'src/list-style-invalid.js',
+        expectedRuleIds: ['@stylistic/list-style'],
+      },
+      {
+        file: 'src/class-members-invalid.js',
+        expectedRuleIds: ['sort-class-members/sort-class-members'],
+      },
       {
         file: 'src/no-var.js',
         expectedRuleIds: ['no-var'],
@@ -47,7 +65,8 @@ export const fixtureCases = [
     peerPackages: [
       '@eslint/js',
       '@stylistic/eslint-plugin',
-      'eslint-plugin-import',
+      'eslint-plugin-import-x',
+      'eslint-plugin-regexp',
       'eslint-plugin-sort-class-members',
       'eslint-plugin-unicorn',
       'globals',
@@ -56,9 +75,14 @@ export const fixtureCases = [
     ],
     validFiles: [
       'src/app.ts',
+      'src/imports-valid.ts',
       'scripts/build.config.mts',
     ],
     invalidFiles: [
+      {
+        file: 'src/regex-invalid.ts',
+        expectedRuleIds: ['regexp/prefer-d', 'regexp/prefer-plus-quantifier'],
+      },
       {
         file: 'src/explicit-any.ts',
         expectedRuleIds: ['@typescript-eslint/no-explicit-any'],
@@ -76,11 +100,16 @@ export const fixtureCases = [
     ],
     validFiles: [
       'src/valid.js',
+      'src/object-shapes.js',
     ],
     invalidFiles: [
       {
         file: 'src/missing-jsdoc.js',
         expectedRuleIds: ['jsdoc/require-jsdoc'],
+      },
+      {
+        file: 'src/generic-object.js',
+        expectedRuleIds: ['jsdoc/no-restricted-syntax'],
       },
     ],
   },

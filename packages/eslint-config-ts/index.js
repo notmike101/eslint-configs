@@ -5,9 +5,54 @@ import js from '@eslint/js';
 import ts from 'typescript-eslint';
 import globals from 'globals';
 import stylistic from '@stylistic/eslint-plugin';
-import eslintPluginImport from 'eslint-plugin-import';
+import eslintPluginImport from 'eslint-plugin-import-x';
 import eslintPluginSortClassMembers from 'eslint-plugin-sort-class-members';
 import eslintPluginUnicorn from 'eslint-plugin-unicorn';
+import eslintPluginRegexp from 'eslint-plugin-regexp';
+
+// Preserve literal source/toString values: report a diagnostic, but do not rewrite the observed text.
+const regexp = { ...eslintPluginRegexp, rules: { ...eslintPluginRegexp.rules } };
+
+for (const name of [
+    'prefer-d',
+    'prefer-w',
+    'prefer-plus-quantifier',
+    'prefer-question-quantifier',
+    'prefer-character-class',
+    'no-useless-character-class',
+    'no-useless-range',
+    'no-useless-quantifier',
+    'optimal-quantifier-concatenation',
+    'prefer-star-quantifier',
+    'no-dupe-characters-character-class',
+    'no-dupe-disjunctions',
+    'no-useless-non-capturing-group',
+    'no-useless-two-nums-quantifier',
+    'no-trivially-nested-quantifier'
+  ]) {
+  const rule = regexp.rules[name];
+  regexp.rules[name] = {
+    ...rule,
+    create(context) {
+      const guardedContext = Object.create(context, {
+        report: {
+          value(problem) {
+            const parent = problem.node?.parent;
+            const isRegExpConstructor = (parent?.type === 'NewExpression' || parent?.type === 'CallExpression') &&
+              parent.callee.type === 'Identifier' && parent.callee.name === 'RegExp' && parent.arguments[0] === problem.node;
+            const expression = isRegExpConstructor ? parent : problem.node;
+            const member = expression?.parent;
+            const property = member?.computed ? member.property?.value : member?.property?.name;
+            const observesSource = member?.type === 'MemberExpression' && member.object === expression &&
+              (property === 'source' || property === 'toString');
+            context.report(observesSource ? { ...problem, fix: undefined, suggest: undefined } : problem);
+          },
+        },
+      });
+      return rule.create(guardedContext);
+    },
+  };
+}
 
 const nodeModuleFiles = [
     '**/*.config.{ts,mts}',
@@ -48,6 +93,7 @@ export default ts.config(
     plugins: {
       '@typescript-eslint': ts.plugin,
       unicorn: eslintPluginUnicorn,
+      regexp,
       import: eslintPluginImport,
       'sort-class-members': eslintPluginSortClassMembers,
       '@stylistic': stylistic,
@@ -229,14 +275,6 @@ export default ts.config(
           'warn',
           'always'
         ],
-      // https://eslint.style/rules/default/object-curly-newline
-      '@stylistic/object-curly-newline': [
-          'warn',
-          {
-            multiline: true,
-            consistent: true
-          }
-        ],
       // https://eslint.style/rules/default/padding-line-between-statements
       '@stylistic/padding-line-between-statements': [
           'warn',
@@ -343,7 +381,7 @@ export default ts.config(
         ],
 
       // Unicorn plugin rules
-      // https://github.com/sindresorhus/eslint-plugin-unicorn/blob/main/docs/rules/better-regex.md
+      // https://github.com/sindresorhus/eslint-plugin-unicorn/blob/main/docs/rules/numeric-separators-style.md
       'unicorn/numeric-separators-style': [
           'warn',
           {
@@ -353,8 +391,6 @@ export default ts.config(
             }
           }
         ],
-      // https://github.com/sindresorhus/eslint-plugin-unicorn/blob/main/docs/rules/better-regex.md
-      'unicorn/better-regex': 'warn',
       // https://github.com/sindresorhus/eslint-plugin-unicorn/blob/main/docs/rules/consistent-destructuring.md
       'unicorn/consistent-destructuring': 'warn',
       // https://github.com/sindresorhus/eslint-plugin-unicorn/blob/main/docs/rules/consistent-existence-index-check.md
@@ -369,10 +405,10 @@ export default ts.config(
       'unicorn/new-for-builtins': 'warn',
       // https://github.com/sindresorhus/eslint-plugin-unicorn/blob/main/docs/rules/no-abusive-eslint-disable.md
       'unicorn/no-abusive-eslint-disable': 'error',
-      // https://github.com/sindresorhus/eslint-plugin-unicorn/blob/main/docs/rules/no-array-for-each.md
-      'unicorn/no-array-for-each': 'error',
-      // https://github.com/sindresorhus/eslint-plugin-unicorn/blob/main/docs/rules/no-array-push-push.md
-      'unicorn/no-array-push-push': 'error',
+      // https://github.com/sindresorhus/eslint-plugin-unicorn/blob/main/docs/rules/no-for-each.md
+      'unicorn/no-for-each': 'error',
+      // https://github.com/sindresorhus/eslint-plugin-unicorn/blob/main/docs/rules/prefer-single-call.md
+      'unicorn/prefer-single-call': 'error',
       // https://github.com/sindresorhus/eslint-plugin-unicorn/blob/main/docs/rules/no-array-reduce.md
       'unicorn/no-array-reduce': 'error',
       // https://github.com/sindresorhus/eslint-plugin-unicorn/blob/main/docs/rules/no-empty-file.md
@@ -399,8 +435,8 @@ export default ts.config(
       'unicorn/prefer-add-event-listener': 'warn',
       // https://github.com/sindresorhus/eslint-plugin-unicorn/blob/main/docs/rules/prefer-default-parameters.md
       'unicorn/prefer-default-parameters': 'warn',
-      // https://github.com/sindresorhus/eslint-plugin-unicorn/blob/main/docs/rules/prefer-dom-node-dataset.md
-      'unicorn/prefer-dom-node-dataset': 'warn',
+      // https://github.com/sindresorhus/eslint-plugin-unicorn/blob/main/docs/rules/dom-node-dataset.md
+      'unicorn/dom-node-dataset': 'warn',
       // https://github.com/sindresorhus/eslint-plugin-unicorn/blob/main/docs/rules/prefer-dom-node-remove.md
       'unicorn/prefer-dom-node-remove': 'warn',
       // https://github.com/sindresorhus/eslint-plugin-unicorn/blob/main/docs/rules/prefer-dom-node-append.md
@@ -440,8 +476,40 @@ export default ts.config(
       // https://github.com/sindresorhus/eslint-plugin-unicorn/blob/main/docs/rules/throw-new-error.md
       'unicorn/throw-new-error': 'warn',
 
+      // RegExp plugin rules
+      // https://ota-meshi.github.io/eslint-plugin-regexp/rules/prefer-d.html
+      'regexp/prefer-d': 'warn',
+      // https://ota-meshi.github.io/eslint-plugin-regexp/rules/prefer-w.html
+      'regexp/prefer-w': 'warn',
+      // https://ota-meshi.github.io/eslint-plugin-regexp/rules/prefer-plus-quantifier.html
+      'regexp/prefer-plus-quantifier': 'warn',
+      // https://ota-meshi.github.io/eslint-plugin-regexp/rules/prefer-question-quantifier.html
+      'regexp/prefer-question-quantifier': 'warn',
+      // https://ota-meshi.github.io/eslint-plugin-regexp/rules/prefer-character-class.html
+      'regexp/prefer-character-class': 'warn',
+      // https://ota-meshi.github.io/eslint-plugin-regexp/rules/no-useless-character-class.html
+      'regexp/no-useless-character-class': 'warn',
+      // https://ota-meshi.github.io/eslint-plugin-regexp/rules/no-useless-range.html
+      'regexp/no-useless-range': 'warn',
+      // https://ota-meshi.github.io/eslint-plugin-regexp/rules/no-useless-quantifier.html
+      'regexp/no-useless-quantifier': 'warn',
+      // https://ota-meshi.github.io/eslint-plugin-regexp/rules/optimal-quantifier-concatenation.html
+      'regexp/optimal-quantifier-concatenation': 'warn',
+      // https://ota-meshi.github.io/eslint-plugin-regexp/rules/prefer-star-quantifier.html
+      'regexp/prefer-star-quantifier': 'warn',
+      // https://ota-meshi.github.io/eslint-plugin-regexp/rules/no-dupe-characters-character-class.html
+      'regexp/no-dupe-characters-character-class': 'warn',
+      // https://ota-meshi.github.io/eslint-plugin-regexp/rules/no-dupe-disjunctions.html
+      'regexp/no-dupe-disjunctions': 'warn',
+      // https://ota-meshi.github.io/eslint-plugin-regexp/rules/no-useless-non-capturing-group.html
+      'regexp/no-useless-non-capturing-group': 'warn',
+      // https://ota-meshi.github.io/eslint-plugin-regexp/rules/no-useless-two-nums-quantifier.html
+      'regexp/no-useless-two-nums-quantifier': 'warn',
+      // https://ota-meshi.github.io/eslint-plugin-regexp/rules/no-trivially-nested-quantifier.html
+      'regexp/no-trivially-nested-quantifier': 'warn',
+
       // Import plugin rules
-      // https://github.com/import-js/eslint-plugin-import/blob/main/docs/rules/order.md
+      // https://github.com/un-ts/eslint-plugin-import-x/blob/master/docs/rules/order.md
       'import/order': [
           'error',
           {
@@ -459,15 +527,15 @@ export default ts.config(
             }
           }
         ],
-      // https://github.com/import-js/eslint-plugin-import/blob/HEAD/docs/rules/no-mutable-exports.md
+      // https://github.com/un-ts/eslint-plugin-import-x/blob/master/docs/rules/no-mutable-exports.md
       'import/no-mutable-exports': 'error',
-      // https://github.com/import-js/eslint-plugin-import/blob/HEAD/docs/rules/exports-last.md
+      // https://github.com/un-ts/eslint-plugin-import-x/blob/master/docs/rules/exports-last.md
       'import/exports-last': 'error',
-      // https://github.com/import-js/eslint-plugin-import/blob/HEAD/docs/rules/first.md
+      // https://github.com/un-ts/eslint-plugin-import-x/blob/master/docs/rules/first.md
       'import/first': 'error',
-      // https://github.com/import-js/eslint-plugin-import/blob/HEAD/docs/rules/newline-after-import.md
+      // https://github.com/un-ts/eslint-plugin-import-x/blob/master/docs/rules/newline-after-import.md
       'import/newline-after-import': 'warn',
-      // https://github.com/import-js/eslint-plugin-import/blob/HEAD/docs/rules/no-namespace.md
+      // https://github.com/un-ts/eslint-plugin-import-x/blob/master/docs/rules/no-namespace.md
       'import/no-namespace': 'warn',
     },
   },

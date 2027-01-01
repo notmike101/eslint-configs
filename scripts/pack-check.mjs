@@ -106,7 +106,7 @@ async function verifyPackedFixture(caseConfig) {
 
     await createConsumerPackage(caseConfig, tarballPath, consumerDir);
     await copyFixtureContents(caseConfig.fixtureDir, consumerDir);
-    await run(pnpmCommand, ['install'], consumerDir);
+    await run(pnpmCommand, ['install', '--strict-peer-dependencies'], consumerDir);
 
     await run(
       pnpmCommand,
